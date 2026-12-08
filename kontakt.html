@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Kontakt | Casa d’Oro</title>
+  <meta name="description" content="Kontakta Casa d'Oro – italiensk och albansk restaurang i Trollhättan.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #26050d;
+      --burgundy-light: #390914;
+      --black: #080707;
+      --gold: #ad8743;
+      --gold-light: #c5a665;
+      --cream: #e9ddc5;
+      --muted: #b7a99a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background: var(--burgundy);
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+
+    /* MENYRAD */
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 7, 7, 0.98);
+      border-bottom: 1px solid rgba(173, 135, 67, 0.55);
+    }
+
+    .nav-inner {
+      max-width: 1450px;
+      margin: auto;
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    .brand {
+      text-decoration: none;
+      color: var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      letter-spacing: 2.5px;
+      margin-top: 8px;
+      color: var(--gold);
+    }
+
+    /* NAVIGATION */
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    nav a.booking {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      margin-left: 8px;
+      padding: 12px 17px;
+    }
+
+    nav a.booking:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 2px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 510px;
+      padding: 90px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(
+        ellipse at center,
+        #3a0a15 0%,
+        #26050d 48%,
+        #080707 100%
+      );
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-top: 1px solid rgba(173, 135, 67, 0.35);
+      border-bottom: 1px solid rgba(173, 135, 67, 0.35);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-light);
+      font-size: clamp(58px, 9vw, 105px);
+      font-weight: 500;
+      letter-spacing: 4px;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .hero-rule {
+      width: 120px;
+      height: 1px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(18px, 3vw, 27px);
+      letter-spacing: 4px;
+      color: var(--cream);
+      margin: 0;
+    }
+
+    .hero-caption {
+      margin-top: 50px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-light);
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* HUVUDINNEHÅLL */
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 25px 80px;
+    }
+
+    /* HUVUDRUBRIK KONTAKTINFORMATION */
+
+    .contact-page-title {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(32px, 4vw, 42px);
+      font-weight: 500;
+      text-align: center;
+      margin: 0 0 40px;
+      letter-spacing: 2px;
+    }
+
+    .section-label {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+    }
+
+    /* INTRODUKTION */
+
+    .contact-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 45px;
+    }
+
+    .contact-intro h2 {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(34px, 5vw, 50px);
+      font-weight: 500;
+      margin: 0 0 15px;
+    }
+
+    .contact-intro p:not(.section-label) {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    /* KONTAKTKORT */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 45px;
+    }
+
+    .contact-card,
+    .visit-panel,
+    .message-panel {
+      background: linear-gradient(
+        145deg,
+        #2d080f,
+        #180308 75%
+      );
+      border: 1px solid rgba(173, 135, 67, 0.6);
+      padding: 25px;
+    }
+
+    .contact-card {
+      display: flex;
+      gap: 17px;
+      min-height: 125px;
+      transition: transform 0.25s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .contact-icon {
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+    }
+
+    .contact-card h3 {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 25px;
+      font-weight: 500;
+      margin: 0 0 7px;
+    }
+
+    .contact-card p,
+    .contact-card a {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.8;
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-card a,
+    .social-line a {
+      color: var(--gold-light);
+      text-decoration: none;
+    }
+
+    .contact-card a:hover,
+    .social-line a:hover {
+      text-decoration: underline;
+    }
+
+    /* BESÖK OSS OCH FORMULÄR */
+
+    .contact-lower {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .visit-panel h2,
+    .message-panel h2 {
+      color: var(--gold-light);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 36px;
+      font-weight: 500;
+      margin: 0 0 15px;
+    }
+
+    .visit-panel p,
+    .message-panel p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    /* ÖPPETTIDER */
+
+    .opening-hours {
+      list-style: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    .opening-hours li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(173, 135, 67, 0.22);
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .opening-hours strong {
+      color: var(--cream);
+      font-weight: 500;
+      text-align: right;
+    }
+
+    .social-line {
+      border-top: 1px solid rgba(173, 135, 67, 0.25);
+      margin-top: 25px;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 2;
+    }
+
+    /* KONTAKTFORMULÄR */
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 7px;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 13px;
+      color: var(--cream);
+      background: #100206;
+      border: 1px solid rgba(173, 135, 67, 0.45);
+      border-radius: 0;
+      font: 12px 'Montserrat', sans-serif;
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: 1px solid var(--gold-light);
+    }
+
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .contact-form button {
+      justify-self: start;
+      padding: 14px 24px;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font: 10px 'Montserrat', sans-serif;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .contact-form button:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .form-note {
+      color: var(--muted);
+      font-size: 10px !important;
+      line-height: 1.7 !important;
+    }
+
+    /* SIDFOT */
+
+    footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 90px;
+      padding: 25px 15px;
+      background: var(--black);
+      border-top: 1px solid rgba(173, 135, 67, 0.65);
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--gold-light);
+    }
+
+    /* MOBILANPASSNING */
+
+    @media (max-width: 1100px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav a {
+        padding: 15px 10px;
+        border-top: 1px solid rgba(173, 135, 67, 0.15);
+      }
+
+      nav a.booking {
+        margin: 10px 0 0;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .contact-grid,
+      .contact-lower {
+        grid-template-columns: 1fr;
+      }
+
+      .contact-card {
+        min-height: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner {
+        padding: 12px 4%;
+      }
+
+      .brand-name {
+        font-size: 25px;
+        letter-spacing: 2px;
+      }
+
+      .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+      }
+
+      .hero {
+        min-height: 400px;
+        padding: 65px 18px;
+      }
+
+      .hero::before {
+        inset: 12px;
+      }
+
+      .eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .hero h1 {
+        letter-spacing: 2px;
+      }
+
+      .hero-subtitle {
+        letter-spacing: 2px;
+      }
+
+      .hero-caption {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      main {
+        padding: 35px 15px 45px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="site">
+
+    <!-- MENYRAD -->
+
+    <header class="site-nav">
+      <div class="nav-inner">
+
+        <a class="brand" href="restaurang3.html">
+          <span class="brand-name">CASA D’ORO</span>
+          <span class="brand-subtitle">
+            CUCINA ITALIANA &amp; ALBANESE
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-menu"
+          aria-label="Öppna meny">
+          ☰
+        </button>
+
+        <nav aria-label="Huvudmeny">
+          <ul id="main-menu">
+            <li><a href="restaurang3.html">Hem</a></li>
+            <li><a href="meny.html">Meny</a></li>
+            <li><a href="omoss.html">Om oss</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="hitta.html">Hitta oss</a></li>
+            <li><a class="booking" href="boka.html">Boka bord</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- KONTAKTINFORMATION -->
+
+    <main>
+
+      <h1 class="contact-page-title">KONTAKTINFORMATION</h1>
+
+      <section class="contact-intro">
+        <p class="section-label">
+          Siamo qui per te · Jemi këtu për ju
+        </p>
+
+        <h2>Vi vill höra från dig</h2>
+
+        <p>
+          Har du frågor, vill boka ett bord eller planerar du ett speciellt
+          tillfälle? Vi hjälper dig gärna. Kontakta oss eller besök oss
+          på Casa d’Oro – där italienska och albanska traditioner möts.
+        </p>
+      </section>
+
+      <!-- KONTAKTUPPGIFTER -->
+
+      <section class="contact-grid" aria-label="Kontaktuppgifter">
+
+        <article class="contact-card">
+          <div class="contact-icon" aria-hidden="true">☎</div>
+          <div>
+            <h3>Telefon</h3>
+            <a href="tel:+4652012345">0520-123 45</a>
+            <p>Ring oss gärna vid frågor eller bordsförfrågningar.</p>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div class="contact-icon" aria-hidden="true">✉</div>
+          <div>
+            <h3>E-post</h3>
+            <a href="mailto:info@casadoro.se">info@casadoro.se</a>
+            <p>Vi svarar så snart vi har möjlighet.</p>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div class="contact-icon" aria-hidden="true">⌖</div>
+          <div>
+            <h3>Adress</h3>
+            <p>Strandgatan</p>
+            <p>461 30 Trollhättan</p>
+          </div>
+        </article>
+
+        <article class="contact-card">
+          <div class="contact-icon" aria-hidden="true">◎</div>
+          <div>
+            <h3>Instagram</h3>
+            <a href="https://www.instagram.com/casadoro.restaurant/"
+               target="_blank"
+               rel="noopener noreferrer">
+              @casadoro.restaurant
+            </a>
+            <p>Följ oss för nyheter och uppdateringar.</p>
+          </div>
+        </article>
+
+      </section>
+
+      <!-- BESÖK OSS OCH ÖPPETTIDER -->
+
+      <section class="contact-lower">
+
+        <article class="visit-panel">
+
+          <p class="section-label">
+            Vi ser fram emot ditt besök
+          </p>
+
+          <h2>Besök oss</h2>
+
+          <p>
+            Välkommen in för en smakupplevelse med inspiration från
+            Italien och Albanien. Vi ser fram emot att ta hand om dig.
+          </p>
+
+          <p class="section-label">
+            Öppettider
+          </p>
+
+          <ul class="opening-hours">
+            <li>
+              <span>Måndag – Torsdag</span>
+              <strong>11.00 – 21.00</strong>
+            </li>
+
+            <li>
+              <span>Fredag</span>
+              <strong>13.00 – 02.00</strong>
+            </li>
+
+            <li>
+              <span>Lördag</span>
+              <strong>12.00 – 23.00</strong>
+            </li>
+
+            <li>
+              <span>Söndag</span>
+              <strong>12.00 – 22.00</strong>
+            </li>
+          </ul>
+
+          <div class="social-line">
+            Vill du boka bord?
+            <a href="boka.html">Gör en bokning här</a>.
+          </div>
+
+        </article>
+
+        <!-- KONTAKTFORMULÄR -->
+
+        <article class="message-panel">
+
+          <p class="section-label">
+            Contattaci · Na kontaktoni
+          </p>
+
+          <h2>Skicka ett meddelande</h2>
+
+          <p>
+            Fyll i formuläret nedan så återkommer vi så snart vi kan.
+          </p>
+
+          <form
+            class="contact-form"
+            action="mailto:info@casadoro.se"
+            method="post"
+            enctype="text/plain">
+
+            <label for="contact-name">
+              Namn
+              <input
+                id="contact-name"
+                name="Namn"
+                type="text"
+                placeholder="Ditt namn"
+                required>
+            </label>
+
+            <label for="contact-email">
+              E-postadress
+              <input
+                id="contact-email"
+                name="E-post"
+                type="email"
+                placeholder="din@epost.se"
+                required>
+            </label>
+
+            <label for="contact-subject">
+              Ämne
+              <select
+                id="contact-subject"
+                name="Ämne"
+                required>
+
+                <option value="" disabled selected>
+                  Välj ett ämne
+                </option>
+
+                <option value="Allmän fråga">
+                  Allmän fråga
+                </option>
+
+                <option value="Bordsbokning">
+                  Bordsbokning
+                </option>
+
+                <option value="Evenemang">
+                  Evenemang och större sällskap
+                </option>
+
+                <option value="Övrigt">
+                  Övrigt
+                </option>
+
+              </select>
+            </label>
+
+            <label for="contact-message">
+              Meddelande
+              <textarea
+                id="contact-message"
+                name="Meddelande"
+                placeholder="Skriv ditt meddelande här..."
+                required></textarea>
+            </label>
+
+            <button type="submit">
+              Skicka meddelande
+            </button>
+
+            <p class="form-note">
+              Formuläret öppnar besökarens e-postprogram.
+              För att skicka meddelanden direkt via hemsidan
+              behövs en separat formulärtjänst eller serverlösning.
+            </p>
+
+          </form>
+
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- SIDFOT -->
+
+    <footer>
+      <small>
+        &copy; <span id="year"></span>
+        <span>Casa d’Oro</span>
+        · Alla rättigheter förbehållna.
+      </small>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('main-menu');
+
+    toggleBtn.addEventListener('click', function () {
+
+      const isOpen = menu.classList.toggle('show');
+
+      toggleBtn.setAttribute('aria-expanded', isOpen);
+
+      toggleBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Stäng meny' : 'Öppna meny'
+      );
+
+      toggleBtn.textContent = isOpen ? '×' : '☰';
+
+    });
+
+  </script>
+
+</body>
+</html>

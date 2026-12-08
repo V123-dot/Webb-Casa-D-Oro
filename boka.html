@@ -1,0 +1,983 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boka bord | Casa d’Oro</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy: #26050d;
+            --burgundy-light: #390914;
+            --black: #080707;
+            --gold: #ad8743;
+            --gold-light: #c5a665;
+            --cream: #e9ddc5;
+            --muted: #b7a99a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--black);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* NAVIGATION */
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 7, 7, 0.98);
+            border-bottom: 1px solid rgba(173, 135, 67, 0.55);
+        }
+
+        .nav-inner {
+            max-width: 1450px;
+            margin: auto;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: var(--gold-light);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            margin-top: 8px;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 10px;
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--gold-light);
+            outline: none;
+        }
+
+        nav a.booking {
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            margin-left: 8px;
+            padding: 12px 17px;
+        }
+
+        nav a.booking:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 5px 12px;
+            border-radius: 2px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 390px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 70px 20px;
+            background:
+                linear-gradient(rgba(8,7,7,0.48), rgba(8,7,7,0.88)),
+                url("https://i.pinimg.com/736x/69/d4/8f/69d48fc7b02f49cb89591eb56be9f5c5.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(48px, 7vw, 76px);
+            font-weight: 500;
+            color: var(--cream);
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #e2d6c4;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        /* INTRO */
+
+        .intro {
+            text-align: center;
+            padding: 65px 20px 45px;
+            background: var(--burgundy);
+        }
+
+        .small-title {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 39px;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .intro p:last-child {
+            max-width: 650px;
+            margin: auto;
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+        }
+
+        /* BOOKING SECTION */
+
+        .booking-section {
+            background: var(--burgundy);
+            padding: 35px 20px 90px;
+        }
+
+        .booking-container {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            background: #100b0b;
+            border: 1px solid rgba(173, 135, 67, 0.45);
+        }
+
+        /* INFORMATION */
+
+        .booking-info {
+            padding: 50px 40px;
+            background:
+                linear-gradient(rgba(38,5,13,0.82), rgba(8,7,7,0.94)),
+                url("https://i.pinimg.com/736x/e1/71/61/e17161c01be08effcb47832664a9fc09.jpg");
+            background-size: cover;
+            background-position: center;
+        }
+
+        .booking-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 43px;
+            font-weight: 500;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .booking-info > p {
+            color: #d0c2b1;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .info-detail {
+            border-top: 1px solid rgba(197, 166, 101, 0.35);
+            padding-top: 18px;
+            margin-top: 18px;
+        }
+
+        .info-detail h3 {
+            color: var(--gold-light);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .info-detail p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.9;
+        }
+
+        .opening-hours {
+            list-style: none;
+            margin-top: 12px;
+        }
+
+        .opening-hours li {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(197, 166, 101, 0.16);
+            color: var(--muted);
+            font-size: 11px;
+        }
+
+        .opening-hours strong {
+            color: var(--cream);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        /* FORM */
+
+        .booking-form {
+            padding: 50px 45px;
+        }
+
+        .booking-form h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 36px;
+            font-weight: 500;
+            color: var(--gold-light);
+            margin-bottom: 10px;
+        }
+
+        .form-description {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        label {
+            color: var(--cream);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 14px 13px;
+            background: #1b1515;
+            border: 1px solid rgba(173, 135, 67, 0.35);
+            color: var(--cream);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            outline: none;
+            border-radius: 0;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--gold-light);
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #887d72;
+        }
+
+        select option {
+            background: #1b1515;
+            color: var(--cream);
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        select:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            min-height: 105px;
+            resize: vertical;
+        }
+
+        .field-hint {
+            color: #958779;
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: -3px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 5px;
+            background: var(--gold);
+            border: 1px solid var(--gold);
+            color: var(--black);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-button:hover {
+            background: transparent;
+            color: var(--gold-light);
+        }
+
+        .confirmation {
+            display: none;
+            margin-top: 20px;
+            padding: 16px;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            font-size: 12px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .form-note {
+            color: #8f8378;
+            font-size: 10px;
+            line-height: 1.7;
+            margin-top: 18px;
+            text-align: center;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--black);
+            border-top: 1px solid rgba(173, 135, 67, 0.4);
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold-light);
+            font-size: 30px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1100px) {
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav a {
+                padding: 15px 10px;
+                border-top: 1px solid rgba(173, 135, 67, 0.15);
+            }
+
+            nav a.booking {
+                margin: 10px 0 0;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 750px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-info {
+                padding: 40px 30px;
+            }
+
+            .booking-form {
+                padding: 35px 25px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .form-group.full {
+                grid-column: auto;
+            }
+
+            .hero {
+                min-height: 320px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-inner {
+                padding: 12px 4%;
+            }
+
+            .brand-name {
+                font-size: 25px;
+                letter-spacing: 2px;
+            }
+
+            .brand-subtitle {
+                font-size: 7px;
+                letter-spacing: 1.5px;
+            }
+
+            .opening-hours li {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="site-nav">
+        <div class="nav-inner">
+
+            <a class="brand" href="restaurang3.html">
+                <span class="brand-name">CASA D’ORO</span>
+                <span class="brand-subtitle">CUCINA ITALIANA &amp; ALBANESE</span>
+            </a>
+
+            <button class="menu-toggle" type="button"
+                aria-expanded="false"
+                aria-controls="main-menu"
+                aria-label="Öppna meny">☰</button>
+
+            <nav aria-label="Huvudmeny">
+                <ul id="main-menu">
+                    <li><a href="restaurang3.html">Hem</a></li>
+                    <li><a href="meny.html">Meny</a></li>
+                    <li><a href="omoss.html">Om oss</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="hitta.html">Hitta oss</a></li>
+                    <li><a class="booking" href="boka.html">Boka bord</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">Casa d’Oro</p>
+            <h1>Boka bord</h1>
+            <p>
+                Vi ser fram emot att välkomna dig till en kväll fylld
+                av god mat, värme och gemenskap.
+            </p>
+        </div>
+    </section>
+
+
+    <!-- INTRO -->
+
+    <section class="intro">
+        <p class="small-title">En plats för gemenskap</p>
+
+        <h2>Din upplevelse börjar här</h2>
+
+        <p>
+            Oavsett om du planerar en middag för två, en familjemiddag
+            eller ett speciellt firande är du varmt välkommen till Casa d’Oro.
+            Skicka en bokningsförfrågan så ser vi fram emot ditt besök.
+        </p>
+    </section>
+
+
+    <!-- BOOKING SECTION -->
+
+    <section class="booking-section">
+
+        <div class="booking-container">
+
+            <!-- RESTAURANT INFORMATION -->
+
+            <div class="booking-info">
+
+                <p class="small-title">Välkommen till vårt bord</p>
+
+                <h2>En kväll att minnas</h2>
+
+                <p>
+                    Hos Casa d’Oro möts italienska och albanska
+                    mattraditioner i en varm och elegant miljö.
+                    Här skapar vi plats för god mat och fina stunder.
+                </p>
+
+                <div class="info-detail">
+                    <h3>Besök oss</h3>
+                    <p>
+                        Välkommen in för en smakupplevelse med inspiration
+                        från Italien och Albanien. Vi ser fram emot
+                        att ta hand om dig.
+                    </p>
+                </div>
+
+                <div class="info-detail">
+                    <h3>Öppettider</h3>
+
+                    <ul class="opening-hours">
+                        <li>
+                            <span>Måndag – Torsdag</span>
+                            <strong>11.00 – 21.00</strong>
+                        </li>
+
+                        <li>
+                            <span>Fredag</span>
+                            <strong>13.00 – 02.00</strong>
+                        </li>
+
+                        <li>
+                            <span>Lördag</span>
+                            <strong>12.00 – 23.00</strong>
+                        </li>
+
+                        <li>
+                            <span>Söndag</span>
+                            <strong>12.00 – 22.00</strong>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-detail">
+                    <h3>Allergier och önskemål</h3>
+                    <p>
+                        Meddela oss gärna om allergier eller särskilda
+                        kostbehov i bokningsformuläret, så att vi kan
+                        ta hänsyn till dina önskemål.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- BOOKING FORM -->
+
+            <div class="booking-form">
+
+                <h2>Reservera ditt bord</h2>
+
+                <p class="form-description">
+                    Fyll i dina uppgifter och välj önskat datum och tid.
+                    Vi ser fram emot att höra från dig.
+                </p>
+
+                <form id="reservationForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label for="name">Fullständigt namn *</label>
+
+                            <input type="text" id="name"
+                                placeholder="Ditt namn" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="phone">Telefonnummer *</label>
+
+                            <input type="tel" id="phone"
+                                placeholder="Ditt telefonnummer" required>
+                        </div>
+
+
+                        <div class="form-group full">
+                            <label for="email">E-postadress *</label>
+
+                            <input type="email" id="email"
+                                placeholder="namn@exempel.se" required>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="date">Datum *</label>
+
+                            <input type="date" id="date" required>
+
+                            <span class="field-hint">
+                                Välj ett datum för att se tillgängliga tider.
+                            </span>
+                        </div>
+
+
+                        <div class="form-group">
+                            <label for="time">Önskad tid *</label>
+
+                            <select id="time" required disabled>
+                                <option value="">Välj först ett datum</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group full">
+                            <label for="guests">Antal gäster *</label>
+
+                            <select id="guests" required>
+                                <option value="">Välj antal gäster</option>
+                                <option value="1">1 person</option>
+                                <option value="2">2 personer</option>
+                                <option value="3">3 personer</option>
+                                <option value="4">4 personer</option>
+                                <option value="5">5 personer</option>
+                                <option value="6">6 personer</option>
+                                <option value="7">7 personer</option>
+                                <option value="8">8 personer</option>
+                                <option value="Fler än 8">Fler än 8 personer</option>
+                            </select>
+                        </div>
+
+
+                        <div class="form-group full">
+                            <label for="allergies">
+                                Allergier och kostönskemål
+                            </label>
+
+                            <textarea id="allergies"
+                                placeholder="Exempelvis gluten, laktos, nötter eller andra allergier och kostbehov."></textarea>
+
+                            <span class="field-hint">
+                                Meddela oss om eventuella allergier så att
+                                restaurangen kan ta hänsyn till dem.
+                            </span>
+                        </div>
+
+
+                        <div class="form-group full">
+                            <label for="message">Övriga önskemål</label>
+
+                            <textarea id="message"
+                                placeholder="Har du några särskilda önskemål? (Valfritt)"></textarea>
+                        </div>
+
+                    </div>
+
+
+                    <button type="submit" class="submit-button">
+                        Skicka bokningsförfrågan
+                    </button>
+
+
+                    <div class="confirmation" id="confirmation">
+                        Tack för din förfrågan!
+                        Din bokning har registrerats i denna demo.
+                    </div>
+
+
+                    <p class="form-note">
+                        * Obligatoriska fält. Detta formulär är en
+                        demonstration och skickar ingen riktig bokning.
+                    </p>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h2>CASA D’ORO</h2>
+
+        <p>CUCINA ITALIANA &amp; ALBANESE</p>
+
+        <p style="margin-top: 15px;">
+            © <span id="year"></span> Casa d’Oro. Alla rättigheter förbehållna.
+        </p>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // Aktuellt år i sidfoten
+
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+
+
+        // Mobilmeny
+
+        const toggleBtn = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('main-menu');
+
+        toggleBtn.addEventListener('click', function () {
+
+            const isOpen = menu.classList.toggle('show');
+
+            toggleBtn.setAttribute('aria-expanded', isOpen);
+
+            toggleBtn.setAttribute(
+                'aria-label',
+                isOpen ? 'Stäng meny' : 'Öppna meny'
+            );
+
+            toggleBtn.textContent = isOpen ? '×' : '☰';
+
+        });
+
+
+        // Datum och öppettider
+
+        const dateInput = document.getElementById('date');
+        const timeSelect = document.getElementById('time');
+
+        const today = new Date();
+
+        const localDate = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split('T')[0];
+
+        dateInput.min = localDate;
+
+
+        // Uppdaterar bokningstider efter vald veckodag
+
+        dateInput.addEventListener('change', function () {
+
+            timeSelect.innerHTML =
+                '<option value="">Välj tid</option>';
+
+            timeSelect.disabled = true;
+
+            if (!this.value) {
+                return;
+            }
+
+            const parts = this.value.split('-');
+
+            const selectedDate = new Date(
+                Number(parts[0]),
+                Number(parts[1]) - 1,
+                Number(parts[2])
+            );
+
+            const day = selectedDate.getDay();
+
+            let startHour;
+            let endHour;
+
+
+            // Måndag – torsdag: 11.00–21.00
+
+            if (day >= 1 && day <= 4) {
+
+                startHour = 11;
+                endHour = 20;
+
+            }
+
+            // Fredag: 13.00–02.00
+
+            else if (day === 5) {
+
+                startHour = 13;
+                endHour = 23;
+
+            }
+
+            // Lördag: 12.00–23.00
+
+            else if (day === 6) {
+
+                startHour = 12;
+                endHour = 22;
+
+            }
+
+            // Söndag: 12.00–22.00
+
+            else {
+
+                startHour = 12;
+                endHour = 21;
+
+            }
+
+
+            // Skapar bokningstider med en timmes mellanrum
+
+            for (let hour = startHour; hour <= endHour; hour++) {
+
+                addTimeOption(hour);
+
+            }
+
+
+            // Fredagens sena tider
+
+            if (day === 5) {
+
+                addTimeOption(0, '00:00 – natten mot lördag');
+
+                addTimeOption(1, '01:00 – natten mot lördag');
+
+            }
+
+
+            timeSelect.disabled = false;
+
+        });
+
+
+        // Funktion som lägger till ett klockslag
+
+        function addTimeOption(hour, customLabel) {
+
+            const time = String(hour).padStart(2, '0') + ':00';
+
+            const option = document.createElement('option');
+
+            option.value = time;
+
+            option.textContent = customLabel || time;
+
+            timeSelect.appendChild(option);
+
+        }
+
+
+        // Bokningsformulärets demonstrationsfunktion
+
+        document.getElementById('reservationForm')
+            .addEventListener('submit', function (event) {
+
+                event.preventDefault();
+
+                const confirmation =
+                    document.getElementById('confirmation');
+
+                confirmation.style.display = 'block';
+
+                confirmation.textContent =
+                    'Tack för din förfrågan! Din bokning har registrerats i denna demo.';
+
+                confirmation.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'center'
+                });
+
+                this.reset();
+
+                timeSelect.innerHTML =
+                    '<option value="">Välj först ett datum</option>';
+
+                timeSelect.disabled = true;
+
+                dateInput.min = localDate;
+
+            });
+
+    </script>
+
+</body>
+</html>

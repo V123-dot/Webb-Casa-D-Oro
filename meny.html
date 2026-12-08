@@ -1,0 +1,1233 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meny | Casa d’Oro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Italianno&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --burgundy: #26050d;
+    --burgundy-light: #390914;
+    --black: #080707;
+    --gold: #ad8743;
+    --gold-light: #c5a665;
+    --cream: #e9ddc5;
+    --muted: #b7a99a;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--burgundy);
+    color: var(--cream);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(8, 7, 7, 0.98);
+    border-bottom: 1px solid rgba(173, 135, 67, 0.55);
+}
+
+.nav-inner {
+    max-width: 1450px;
+    margin: auto;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.brand {
+    text-decoration: none;
+    color: var(--gold-light);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.brand-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 32px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    line-height: 1;
+}
+
+.brand-subtitle {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    margin-top: 8px;
+    color: var(--gold);
+}
+
+nav ul {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    list-style: none;
+}
+
+nav a {
+    display: block;
+    padding: 12px 10px;
+    color: var(--cream);
+    text-decoration: none;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--gold-light);
+    outline: none;
+}
+
+nav a.booking {
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    margin-left: 8px;
+    padding: 12px 17px;
+}
+
+nav a.booking:hover {
+    background: var(--gold);
+    color: var(--black);
+}
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    padding: 5px 12px;
+    border-radius: 2px;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 100px 20px;
+    background:
+        linear-gradient(rgba(8,7,7,0.45), rgba(8,7,7,0.83)),
+        url("https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 800px;
+}
+
+.eyebrow {
+    color: var(--gold-light);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(55px, 8vw, 100px);
+    font-weight: 500;
+    color: var(--gold-light);
+    line-height: 1;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 600px;
+    margin: auto;
+    color: var(--cream);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.hero-line {
+    width: 90px;
+    height: 1px;
+    background: var(--gold);
+    margin: 30px auto;
+}
+
+/* INTRO */
+
+.intro {
+    text-align: center;
+    max-width: 850px;
+    margin: auto;
+    padding: 85px 25px 65px;
+}
+
+.small-title {
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 12px;
+}
+
+.intro h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 43px;
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+/* GENERAL SECTIONS */
+
+.menu-section {
+    max-width: 1350px;
+    margin: auto;
+    padding: 75px 5%;
+    scroll-margin-top: 90px;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading .small-title {
+    margin-bottom: 8px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 45px;
+    color: var(--gold-light);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 12px;
+}
+
+.gold-line {
+    width: 65px;
+    height: 1px;
+    background: var(--gold);
+    margin: 20px auto 0;
+}
+
+.subheading {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 30px;
+    font-weight: 500;
+    margin: 40px 0 25px;
+    text-align: center;
+}
+
+/* FOOD CARDS */
+
+.food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.food-card {
+    background: var(--black);
+    border: 1px solid rgba(173, 135, 67, 0.22);
+    transition: transform 0.35s, border-color 0.35s;
+    overflow: hidden;
+}
+
+.food-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--gold);
+}
+
+.food-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s;
+}
+
+.food-card:hover img {
+    transform: scale(1.04);
+}
+
+.food-card-content {
+    padding: 22px 23px 25px;
+}
+
+.food-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: var(--gold-light);
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+.food-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+/* MAIN DISHES */
+
+.main-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+.main-card {
+    background: var(--black);
+    border: 1px solid rgba(173, 135, 67, 0.25);
+    display: grid;
+    grid-template-columns: 42% 1fr;
+    min-height: 190px;
+    overflow: hidden;
+}
+
+.main-card img {
+    width: 100%;
+    height: 100%;
+    min-height: 190px;
+    object-fit: cover;
+}
+
+.main-card-content {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.main-card h3 {
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    line-height: 1.2;
+    margin-bottom: 9px;
+}
+
+.main-card p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.8;
+}
+
+/* DIVIDERS */
+
+.burgundy-section {
+    background: var(--burgundy-light);
+}
+
+.black-section {
+    background: var(--black);
+}
+
+.menu-divider {
+    width: 90%;
+    max-width: 1200px;
+    height: 1px;
+    background: rgba(173, 135, 67, 0.35);
+    margin: auto;
+}
+
+/* DRINKS */
+
+.drink-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: start;
+}
+
+.drink-category {
+    margin-bottom: 35px;
+}
+
+.drink-category h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 27px;
+    border-bottom: 1px solid rgba(173, 135, 67, 0.45);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.drink-list {
+    list-style: none;
+}
+
+.drink-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 12px;
+    color: var(--cream);
+}
+
+.drink-list li span:last-child {
+    color: var(--muted);
+    text-align: right;
+}
+
+/* SIGNATURE DRINKS */
+
+.signature-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.signature-card {
+    background: var(--burgundy);
+    border: 1px solid rgba(173, 135, 67, 0.3);
+    text-align: center;
+    overflow: hidden;
+}
+
+.signature-card img {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    display: block;
+}
+
+.signature-card div {
+    padding: 20px 22px 25px;
+}
+
+.signature-card h3 {
+    color: var(--gold-light);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 27px;
+    margin-bottom: 7px;
+}
+
+.signature-card p {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* BEVERAGE CATEGORIES */
+
+.beverage-feature {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.beverage-box {
+    background: var(--burgundy);
+    border: 1px solid rgba(173, 135, 67, 0.3);
+    overflow: hidden;
+}
+
+.beverage-box img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    display: block;
+}
+
+.beverage-box-content {
+    padding: 25px;
+}
+
+.beverage-box h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+}
+
+.beverage-box p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--black);
+    border-top: 1px solid rgba(173, 135, 67, 0.45);
+    text-align: center;
+    padding: 55px 20px 30px;
+}
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 37px;
+    letter-spacing: 3px;
+}
+
+footer p {
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 10px;
+    letter-spacing: 1px;
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(173, 135, 67, 0.2);
+    margin: 30px auto 0;
+    padding-top: 20px;
+    max-width: 1100px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .nav-inner {
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    nav {
+        width: 100%;
+    }
+
+    nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 10px 0;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    nav a {
+        padding: 15px 10px;
+        border-top: 1px solid rgba(173, 135, 67, 0.15);
+    }
+
+    nav a.booking {
+        margin: 10px 0 0;
+        text-align: center;
+    }
+
+    .food-grid,
+    .signature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .hero {
+        min-height: 450px;
+    }
+
+    .menu-section {
+        padding: 55px 5%;
+    }
+
+    .food-grid,
+    .main-grid,
+    .signature-grid,
+    .drink-layout,
+    .beverage-feature {
+        grid-template-columns: 1fr;
+    }
+
+    .main-card {
+        grid-template-columns: 1fr;
+    }
+
+    .main-card img {
+        height: 220px;
+    }
+
+    .section-heading h2 {
+        font-size: 37px;
+    }
+
+    .intro h2 {
+        font-size: 35px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-inner {
+        padding: 12px 4%;
+    }
+
+    .brand-name {
+        font-size: 25px;
+        letter-spacing: 2px;
+    }
+
+    .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+    }
+
+    .food-card img,
+    .signature-card img {
+        height: 220px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header class="site-nav">
+    <div class="nav-inner">
+
+        <a class="brand" href="restaurang3.html">
+            <span class="brand-name">CASA D’ORO</span>
+            <span class="brand-subtitle">CUCINA ITALIANA &amp; ALBANESE</span>
+        </a>
+
+        <button class="menu-toggle" type="button"
+        aria-expanded="false" aria-controls="main-menu"
+        aria-label="Öppna meny">☰</button>
+
+        <nav aria-label="Huvudmeny">
+            <ul id="main-menu">
+                <li><a href="restaurang3.html">Hem</a></li>
+                <li><a href="meny.html">Meny</a></li>
+                <li><a href="omoss.html">Om oss</a></li>           
+                <li><a href="kontakt.html">Kontakt</a></li>
+                <li><a href="hitta.html">Hitta oss</a></li>
+                <li><a class="booking" href="boka.html">Boka bord</a></li>
+            </ul>
+        </nav>
+
+    </div>
+</header>
+
+<!-- HERO -->
+
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">Cucina Italiana &amp; Albanese</p>
+        <h1>VÅR EXSLUSIVA MENY</h1>
+        <div class="hero-line"></div>
+        <p>
+            Upptäck smaker från Italien och Albanien.
+            Med kärlek till tradition, råvaror och matlagning
+            skapar vi en meny för alla tillfällen.
+        </p>
+    </div>
+</section>
+
+<!-- INTRO -->
+
+<section class="intro">
+    <p class="small-title">En smak av Medelhavet</p>
+    <h2>Välkommen till vårt kök</h2>
+    <p>
+        På Casa d’Oro möts det italienska och albanska köket.
+        Här hittar du traditionella favoriter, omsorgsfullt
+        tillagade rätter och nya smakkombinationer.
+        Vår meny är skapad för att bjuda på en upplevelse
+        att minnas.
+    </p>
+</section>
+
+<!-- STARTERS -->
+
+<section class="menu-section">
+    <div class="section-heading">
+        <p class="small-title">Antipasti</p>
+        <h2>Förrätter</h2>
+        <p>Små rätter med stora smaker från Italien och Albanien.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/14/ef/98/14ef9834f262edb84d3dd1407eb3540c.jpg">
+            <div class="food-card-content">
+                <h3>Bruschetta Classica</h3>
+                <p>Tomat, basilika och vitlök.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/64/5f/4c/645f4c6fef4887157b5b057466a3c49a.jpg">
+            <div class="food-card-content">
+                <h3>Burrata della Casa</h3>
+                <p>Burrata, tomater och balsamico.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/05/25/ee/0525ee88f335391073d85d6c356eed83.jpg">
+            <div class="food-card-content">
+                <h3>Tagliere Italiano</h3>
+                <p>Italienska charkuterier och utvalda ostar.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/82/18/35/82183552a9adad429d834f4cee48a99c.jpg">
+            <div class="food-card-content">
+                <h3>Calamari Fritti</h3>
+                <p>Friterad bläckfisk med citron.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/da/6e/f2/da6ef24ed353c1e9606b691c308ca27e.jpg">
+            <div class="food-card-content">
+                <h3>Byrek me Djathë</h3>
+                <p>Albansk paj med ost.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/67/50/8e/67508ee47ee076850a212d07d7cf124f.jpg">
+            <div class="food-card-content">
+                <h3>Qofte të Shtëpisë</h3>
+                <p>Albanska kryddade köttbullar.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/51/22/ff/5122ffd0423c3548ea9269aa17489124.jpg">
+            <div class="food-card-content">
+                <h3>Fërgesë Tradicionale</h3>
+                <p>Paprika, tomat och ost.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/8a/e8/08/8ae808cf6423d4698bf2e624fb45bf3a.jpg">
+            <div class="food-card-content">
+                <h3>Mezze della Casa</h3>
+                <p>Blandade italienska och albanska smårätter.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://seemagetsbaked.com/wp-content/uploads/2024/10/flija-scaled.jpg">
+            <div class="food-card-content">
+                <h3>Flija Tradicionale</h3>
+                <p>Traditionell albansk lagerbakad rätt, serverad med yoghurt.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<div class="menu-divider"></div>
+
+<!-- MAIN COURSES -->
+
+<section class="menu-section burgundy-section">
+    <div class="section-heading">
+        <p class="small-title">Piatti Principali</p>
+        <h2>Huvudrätter</h2>
+        <p>Traditionella favoriter och specialiteter från våra två kök.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <h3 class="subheading">Italienska rätter</h3>
+
+    <div class="main-grid">
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/1e/57/63/1e57633bde0a445b38e4876e9bd0fa37.jpg">
+            <div class="main-card-content">
+                <h3>Tagliatelle al Tartufo</h3>
+                <p>Färsk tagliatelle med krämig tryffelsås och parmesan.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/6a/59/de/6a59de61ac43daf19f03e4d2ae276ccb.jpg">
+            <div class="main-card-content">
+                <h3>Spaghetti Carbonara</h3>
+                <p>Spaghetti med guanciale, ägg, pecorino och svartpeppar.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/68/c3/1e/68c31e7ad0d285e0e5dd8ce574d75af0.jpg">
+            <div class="main-card-content">
+                <h3>Lasagna della Casa</h3>
+                <p>Hemlagad lasagne med köttfärssås, béchamel och parmesan.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/1200x/25/43/6c/25436c4c6bb147a6f55aa231223fc835.jpg">
+            <div class="main-card-content">
+                <h3>Risotto ai Funghi</h3>
+                <p>Krämig risotto med svamp, parmesan och örter.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/1200x/24/64/64/2464640acd4b1e445baffd36e9bccb24.jpg">
+            <div class="main-card-content">
+                <h3>Pollo al Limone</h3>
+                <p>Kycklingfilé med citronsås, örter och rostad potatis.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=900&q=85" alt="Grillad lax">
+            <div class="main-card-content">
+                <h3>Salmone alla Griglia</h3>
+                <p>Grillad lax med citron, örter och säsongens tillbehör.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <h3 class="subheading">Albanska rätter</h3>
+
+    <div class="main-grid">
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/1200x/ec/5b/6e/ec5b6ed432bdced9ade5d40ca5adec7a.jpg">
+            <div class="main-card-content">
+                <h3>Tavë Kosi</h3>
+                <p>Traditionell albansk ugnsrätt med lamm, ris och yoghurt.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/1200x/e5/79/8a/e5798ada7d9807174b4d18cdb65b7cd3.jpg">
+            <div class="main-card-content">
+                <h3>Qofte në Zgarë</h3>
+                <p>Grillade albanska köttfärsbiffar med sallad och tillbehör.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/f4/24/2b/f4242b69f87fe6d9cd047c4a1a856b26.jpg" alt="Flija">
+            <div class="main-card-content">
+                <h3>Flija Tradicionale</h3>
+                <p>Albansk lagerbakad specialitet, serverad med yoghurt.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/86/83/9a/86839a03d77d8e0569b36b7d06dc1c1e.jpg">
+            <div class="main-card-content">
+                <h3>Speca të Mbushur</h3>
+                <p>Fyllda paprikor med ris, örter och traditionella smaker.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://supergatime.com/optimized/mish-qingji-furre-v2.webp">
+            <div class="main-card-content">
+                <h3>Mish Qengji në Zgarë</h3>
+                <p>Grillat lamm med rostad potatis och örtsås.</p>
+            </div>
+        </article>
+
+        <article class="main-card">
+            <img src="https://i.pinimg.com/736x/48/62/1a/48621a11bbcafd138a8cce891820615d.jpg">
+            <div class="main-card-content">
+                <h3>Tavë Dheu</h3>
+                <p>Traditionell albansk rätt med kött, tomat och ost, serverad i lergryta.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<div class="menu-divider"></div>
+
+<!-- DESSERTS -->
+
+<section class="menu-section">
+    <div class="section-heading">
+        <p class="small-title">Dolci</p>
+        <h2>Desserter</h2>
+        <p>Avsluta måltiden med något sött från Italien och Albanien.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <h3 class="subheading">Italienska desserter</h3>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/0b/1b/f7/0b1bf73ec5b8ce77eecb7eaa0fab44da.jpg" alt="Tiramisu">
+            <div class="food-card-content">
+                <h3>Tiramisù della Casa</h3>
+                <p>Mascarpone, kaffe och kakao.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/16/2e/55/162e5535494e0e01643b251ad2a40f22.jpg" alt="Panna cotta">
+            <div class="food-card-content">
+                <h3>Panna Cotta</h3>
+                <p>Len italiensk gräddpudding med bärsås.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/73/7b/b6/737bb692acbfa92ca4b4ddf4390fbcb0.jpg" alt="Cannoli">
+            <div class="food-card-content">
+                <h3>Cannoli Siciliani</h3>
+                <p>Krispiga bakverk fyllda med söt ricottakräm.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/4b/ad/9c/4bad9c402983c8a8a89ef00176875ebb.jpg" alt="Chokladkaka">
+            <div class="food-card-content">
+                <h3>Torta Caprese</h3>
+                <p>Choklad- och mandelkaka med fyllig smak.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/fe/8a/c7/fe8ac760a8b172466fbcba58de81cbae.jpg" alt="Chokladdessert">
+            <div class="food-card-content">
+                <h3>Fondente al Cioccolato</h3>
+                <p>Varm chokladfondant med rinnande kärna och vaniljglass.</p>
+            </div>
+        </article>
+
+    </div>
+
+    <h3 class="subheading">Albanska desserter</h3>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/f7/3a/2a/f73a2a1a7503e4dfe53ba555f36d2d3a.jpg" alt="Trilece">
+            <div class="food-card-content">
+                <h3>Trileçe</h3>
+                <p>Mjuk kaka med tre sorters mjölk och karamelltopping.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/18/bb/0b/18bb0bd33415bd27e99a66c9d5cb5e4c.jpg" alt="Baklava">
+            <div class="food-card-content">
+                <h3>Bakllava</h3>
+                <p>Tunna filodegsblad med nötter och söt sirap.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/1200x/6f/5d/b9/6f5db9dfa5f76f4f1e53770ce5649b4e.jpg" alt="Kadaif">
+            <div class="food-card-content">
+                <h3>Kadaif</h3>
+                <p>Tunna trådar av deg, nötter och sockerlag.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- DRINKS -->
+
+<section class="menu-section black-section">
+    <div class="section-heading">
+        <p class="small-title">Bevande</p>
+        <h2>Drycker</h2>
+        <p>Ett urval av kalla och varma drycker.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="drink-layout">
+
+        <div>
+            <div class="drink-category">
+                <h3>Läsk &amp; kolsyrade drycker</h3>
+                <ul class="drink-list">
+                    <li><span>Coca-Cola</span></li>
+                    <li><span>Coca-Cola Zero</span></li>
+                    <li><span>Fanta Orange</span></li>
+                    <li><span>Sprite</span></li>
+                    <li><span>Schweppes Tonic</span></li>
+                </ul>
+            </div>
+
+            <div class="drink-category">
+                <h3>Vatten</h3>
+                <ul class="drink-list">
+                    <li><span>Still water</span></li>
+                    <li><span>Acqua Frizzante</span></li>
+                    <li><span>Mineralvatten med citron</span></li>
+                </ul>
+            </div>
+
+            <div class="drink-category">
+                <h3>Juice &amp; lemonad</h3>
+                <ul class="drink-list">
+                    <li><span>Fresh Orange Juice</span></li>
+                    <li><span>Limonata</span></li>
+                    <li><span>Äppeljuice</span></li>
+                    <li><span>Iste – persika eller citron</span></li>
+                </ul>
+            </div>
+        </div>
+
+        <div>
+            <div class="drink-category">
+                <h3>Kaffe</h3>
+                <ul class="drink-list">
+                    <li><span>Espresso</span></li>
+                    <li><span>Doppio</span></li>
+                    <li><span>Cappuccino</span></li>
+                    <li><span>Caffè Latte</span></li>
+                    <li><span>Caffè Macchiato</span></li>
+                    <li><span>Americano</span></li>
+                </ul>
+            </div>
+
+            <div class="drink-category">
+                <h3>Varma drycker</h3>
+                <ul class="drink-list">
+                    <li><span>Varm choklad</span></li>
+                    <li><span>Te – olika smaker</span></li>
+                </ul>
+            </div>
+
+            <img
+                src="https://i.pinimg.com/736x/a4/e2/24/a4e2240f47882ee5e7f38f2465c77577.jpg"
+                alt="Kaffe serverat på ett bord"
+                style="width:100%; height:260px; object-fit:cover; margin-top:10px;">
+        </div>
+
+    </div>
+</section>
+
+<!-- SIGNATURE DRINKS -->
+
+<section class="menu-section burgundy-section">
+    <div class="section-heading">
+        <p class="small-title">Le Nostre Creazioni</p>
+        <h2>Våra signaturdrycker</h2>
+        <p>Unika smakkombinationer skapade för Casa d’Oro.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="signature-grid">
+
+        <article class="signature-card">
+            <img src="https://i.pinimg.com/1200x/40/1a/b5/401ab5eb814479f02e6eda07b78390e1.jpg">
+            <div>
+                <h3>Rosa di Casa</h3>
+                <p>Jordgubb, hallon, citron och sodavatten.</p>
+            </div>
+        </article>
+
+        <article class="signature-card">
+            <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=900&q=85" alt="Blå signaturdryck">
+            <div>
+                <h3>Blu Reale</h3>
+                <p>Blåbär, fläder och citron med bubbligt vatten.</p>
+            </div>
+        </article>
+
+        <article class="signature-card">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" alt="Apelsindryck">
+            <div>
+                <h3>Arancia d’Oro</h3>
+                <p>Blodapelsin, apelsin och citron med sodavatten.</p>
+            </div>
+        </article>
+
+        <article class="signature-card">
+            <img src="https://i.pinimg.com/736x/7c/14/90/7c149000be174b881690aa7eb72fb208.jpg">
+            <div>
+                <h3>Sole d’Albania</h3>
+                <p>Mango, passionsfrukt och lime.</p>
+            </div>
+        </article>
+
+        <article class="signature-card">
+            <img src="https://i.pinimg.com/1200x/4d/2b/d3/4d2bd3c6218159e15eeabbf7f38dac83.jpg" alt="Gurka och lime-dryck">
+            <div>
+                <h3>Verde Fresco</h3>
+                <p>Gurka, lime, mynta och sodavatten.</p>
+            </div>
+        </article>
+
+        <article class="signature-card">
+            <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=900&q=85" alt="Granatäppeldryck">
+            <div>
+                <h3>Melograno</h3>
+                <p>Granatäpple, citron och sodavatten.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- MOCKTAILS -->
+
+<section class="menu-section">
+    <div class="section-heading">
+        <p class="small-title">Cocktail senza alcol</p>
+        <h2>Mocktails</h2>
+        <p>Alkoholfria drinkar med fruktiga smaker och elegant presentation.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="food-grid">
+
+        <article class="food-card">
+            <img src="https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=900&q=85" alt="Virgin mojito">
+            <div class="food-card-content">
+                <h3>Virgin Mojito</h3>
+                <p>Lime, mynta, socker och sodavatten.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/66/72/67/667267bfe78f3d1d3a13add358639c19.jpg" alt="Piña colada mocktail">
+            <div class="food-card-content">
+                <h3>Virgin Piña Colada</h3>
+                <p>Ananas, kokos och lime.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/80/d1/8d/80d18d25fffa45c45cd8a17eddfea9b7.jpg" alt="Passionsfruktsdrink">
+            <div class="food-card-content">
+                <h3>Passionfruit Dream</h3>
+                <p>Passionsfrukt, vanilj, lime och alkoholfritt bubbel.</p>
+            </div>
+        </article>
+
+        <article class="food-card">
+            <img src="https://i.pinimg.com/736x/64/41/99/6441993466116b7bfabda43c2fea633e.jpg" alt="Jordgubbsdrink">
+            <div class="food-card-content">
+                <h3>Strawberry Daiquiri</h3>
+                <p>Jordgubbar, lime och is.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- BEER AND WINE CATEGORIES -->
+
+<section class="menu-section black-section">
+    <div class="section-heading">
+        <p class="small-title">Selezione</p>
+        <h2>Italienska &amp; albanska dryckestraditioner</h2>
+        <p>En särskild del av menyn för dryckeskategorier från våra två matkulturer.</p>
+        <div class="gold-line"></div>
+    </div>
+
+    <div class="beverage-feature">
+
+        <article class="beverage-box">
+            <img src="https://i.pinimg.com/1200x/11/ad/1d/11ad1d00f5ec393edb4f88b2ff5ddb3c.jpg" alt="Dryckesservering">
+            <div class="beverage-box-content">
+                <h3>Birra – Öl</h3>
+                <p>
+                    En egen menykategori för italienska och albanska ölsorter.
+                    Sortiment och information presenteras separat.
+                </p>
+            </div>
+        </article>
+
+        <article class="beverage-box">
+            <img src="https://i.pinimg.com/1200x/7a/d3/57/7ad357017b8665c04667b0f088fdb38a.jpg" alt="Vin på restaurangbord">
+            <div class="beverage-box-content">
+                <h3>Vini – Vin</h3>
+                <p>
+                    En egen menykategori för italienska och albanska viner.
+                    Sortiment och information presenteras separat.
+                </p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="footer-logo">CASA D’ORO</div>
+    <p>CUCINA ITALIANA &amp; ALBANESE</p>
+    <p>En smak av Italien och Albanien vid Göta älv.</p>
+
+    <div class="footer-copy">
+        <p>© <span id="year"></span> Casa d’Oro. Alla rättigheter förbehållna.</p>
+    </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const toggleBtn = document.querySelector('.menu-toggle');
+const menu = document.getElementById('main-menu');
+
+toggleBtn.addEventListener('click', function () {
+    const isOpen = menu.classList.toggle('show');
+
+    toggleBtn.setAttribute('aria-expanded', isOpen);
+    toggleBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Stäng meny' : 'Öppna meny'
+    );
+
+    toggleBtn.textContent = isOpen ? '×' : '☰';
+});
+</script>
+
+</body>
+</html>

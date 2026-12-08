@@ -1,0 +1,752 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Hitta oss | Casa d’Oro</title>
+    <meta name="description" content="Hitta till Casa d'Oro i Trollhättan, vid Göta älv på Strandgatan.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --burgundy: #26050d;
+            --burgundy-light: #390914;
+            --black: #080707;
+            --gold: #ad8743;
+            --gold-light: #c5a665;
+            --cream: #e9ddc5;
+            --muted: #b7a99a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--cream);
+            background: var(--burgundy);
+            font-family: 'Montserrat', Arial, sans-serif;
+        }
+
+        /* MENYRAD - SAMMA SOM STARTSIDAN */
+
+        .site-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(8, 7, 7, 0.98);
+            border-bottom: 1px solid rgba(173, 135, 67, 0.55);
+        }
+
+        .nav-inner {
+            max-width: 1450px;
+            margin: auto;
+            padding: 15px 5%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        .brand {
+            text-decoration: none;
+            color: var(--gold-light);
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand-name {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            line-height: 1;
+        }
+
+        .brand-subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 8px;
+            letter-spacing: 2.5px;
+            margin-top: 8px;
+            color: var(--gold);
+        }
+
+        nav ul {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            display: block;
+            padding: 12px 10px;
+            color: var(--cream);
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+
+        nav a:hover,
+        nav a:focus-visible {
+            color: var(--gold-light);
+            outline: none;
+        }
+
+        nav a.booking {
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            margin-left: 8px;
+            padding: 12px 17px;
+        }
+
+        nav a.booking:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 5px 12px;
+            border-radius: 2px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* HERO - BILDEN BAKOM HITTA TILL OSS */
+
+        .hero {
+            min-height: 470px;
+            padding: 90px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    rgba(8, 7, 7, 0.35),
+                    rgba(8, 7, 7, 0.85)
+                ),
+                url("./casa-doro.png");
+
+            background-size: cover;
+            background-position: center;
+            border-bottom: 1px solid var(--gold);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border-top: 1px solid rgba(173, 135, 67, 0.35);
+            border-bottom: 1px solid rgba(173, 135, 67, 0.35);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            max-width: 850px;
+        }
+
+        .eyebrow {
+            color: var(--gold-light);
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--gold-light);
+            font-size: clamp(58px, 9vw, 90px);
+            font-weight: 500;
+            letter-spacing: 4px;
+            line-height: 1;
+            margin: 0;
+        }
+
+        .hero-rule {
+            width: 120px;
+            height: 1px;
+            background: var(--gold);
+            margin: 25px auto;
+        }
+
+        .hero-description {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(18px, 3vw, 25px);
+            color: var(--cream);
+            line-height: 1.7;
+            margin: 0 auto;
+            max-width: 650px;
+        }
+
+        /* GEMENSAMMA RUBRIKER */
+
+        .small-title {
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-size: 10px;
+            margin: 0 0 17px;
+        }
+
+        .intro h2,
+        .location-info h2,
+        .directions h2,
+        .closing h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--gold-light);
+            font-size: 43px;
+            font-weight: 500;
+            margin: 0 0 22px;
+        }
+
+        /* VÅRT LÄGE */
+
+        .intro {
+            text-align: center;
+            max-width: none;
+            margin: 0;
+            padding: 90px 25px 75px;
+            background: var(--burgundy);
+        }
+
+        .intro h2,
+        .intro p:not(.small-title) {
+            max-width: 850px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro p:not(.small-title) {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        /* ADRESS OCH KARTA */
+
+        .location-section {
+            background: var(--burgundy);
+            padding: 75px 8%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+        }
+
+        .location-info p:not(.small-title) {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .address {
+            margin-top: 30px;
+            padding: 22px 25px;
+            border-left: 2px solid var(--gold);
+            background: #100c0d;
+        }
+
+        .address h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--gold-light);
+            font-size: 25px;
+            font-weight: 500;
+            margin: 0 0 10px;
+        }
+
+        .address p {
+            margin: 0;
+            line-height: 1.9;
+        }
+
+        .map {
+            width: 100%;
+            height: 390px;
+            border: 1px solid rgba(173, 135, 67, 0.55);
+            display: block;
+            filter: grayscale(75%) contrast(1.05);
+        }
+
+        /* VÄGEN HIT */
+
+        .directions {
+            text-align: center;
+            padding: 85px 8%;
+            background: var(--burgundy);
+        }
+
+        .directions h2 {
+            margin-bottom: 45px;
+        }
+
+        .directions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .direction-card {
+            padding: 35px 25px;
+            border: 1px solid rgba(173, 135, 67, 0.35);
+            background: #100c0d;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .direction-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .symbol {
+            color: var(--gold-light);
+            font-size: 35px;
+            margin-bottom: 18px;
+        }
+
+        .direction-card h3 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--gold-light);
+            font-size: 26px;
+            font-weight: 500;
+            margin: 0 0 15px;
+        }
+
+        .direction-card p {
+            color: var(--muted);
+            font-size: 12px;
+            line-height: 2;
+            margin: 0;
+        }
+
+        /* AVSLUTANDE DEL */
+
+        .closing {
+            text-align: center;
+            padding: 85px 25px;
+            background:
+                linear-gradient(
+                    rgba(8, 7, 7, 0.55),
+                    rgba(8, 7, 7, 0.85)
+                ),
+                linear-gradient(145deg, #390914, #080707);
+            border-top: 1px solid rgba(173, 135, 67, 0.4);
+        }
+
+        .closing h2 {
+            margin-bottom: 18px;
+        }
+
+        .closing p {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 2;
+            margin: 0 auto 30px;
+        }
+
+        .gold-button {
+            display: inline-block;
+            padding: 15px 30px;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 10px;
+            letter-spacing: 2px;
+            transition: all 0.3s;
+        }
+
+        .gold-button:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* SIDFOT */
+
+        footer {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            min-height: 130px;
+            padding: 25px 15px;
+            background: var(--black);
+            border-top: 1px solid rgba(173, 135, 67, 0.65);
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            color: var(--gold-light);
+            font-size: 27px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin: 0 0 8px;
+        }
+
+        footer p {
+            color: var(--muted);
+            font-size: 10px;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        /* MOBILANPASSNING */
+
+        @media (max-width: 1100px) {
+            .nav-inner {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+                margin-left: auto;
+            }
+
+            nav {
+                width: 100%;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                width: 100%;
+                padding: 10px 0;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            nav a {
+                padding: 15px 10px;
+                border-top: 1px solid rgba(173, 135, 67, 0.15);
+            }
+
+            nav a.booking {
+                margin: 10px 0 0;
+                text-align: center;
+            }
+
+            .location-section {
+                grid-template-columns: 1fr;
+                gap: 35px;
+            }
+
+            .directions-grid {
+                grid-template-columns: 1fr;
+                max-width: 550px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-inner {
+                padding: 12px 4%;
+            }
+
+            .brand-name {
+                font-size: 25px;
+                letter-spacing: 2px;
+            }
+
+            .brand-subtitle {
+                font-size: 7px;
+                letter-spacing: 1.5px;
+            }
+
+            .hero {
+                min-height: 400px;
+                padding: 65px 18px;
+            }
+
+            .hero::before {
+                inset: 12px;
+            }
+
+            .eyebrow {
+                letter-spacing: 3px;
+            }
+
+            .hero h1 {
+                letter-spacing: 2px;
+            }
+
+            .hero-description {
+                font-size: 18px;
+            }
+
+            .intro {
+                padding: 65px 20px;
+            }
+
+            .intro h2,
+            .location-info h2,
+            .directions h2,
+            .closing h2 {
+                font-size: 35px;
+            }
+
+            .intro p:not(.small-title) {
+                font-size: 12px;
+            }
+
+            .location-section {
+                padding: 55px 7%;
+            }
+
+            .map {
+                height: 300px;
+            }
+
+            .directions {
+                padding: 65px 7%;
+            }
+
+            .closing {
+                padding: 65px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="site">
+
+        <!-- MENYRAD -->
+
+        <header class="site-nav">
+            <div class="nav-inner">
+
+                <a class="brand" href="restaurang3.html">
+                    <span class="brand-name">CASA D’ORO</span>
+                    <span class="brand-subtitle">
+                        CUCINA ITALIANA &amp; ALBANESE
+                    </span>
+                </a>
+
+                <button
+                    class="menu-toggle"
+                    type="button"
+                    aria-expanded="false"
+                    aria-controls="main-menu"
+                    aria-label="Öppna meny">
+                    ☰
+                </button>
+
+                <nav aria-label="Huvudmeny">
+                    <ul id="main-menu">
+                        <li><a href="restaurang3.html">Hem</a></li>
+                        <li><a href="meny.html">Meny</a></li>
+                        <li><a href="omoss.html">Om oss</a></li>               
+                        <li><a href="kontakt.html">Kontakt</a></li>
+                        <li><a href="hitta.html">Hitta oss</a></li>
+                        <li><a class="booking" href="boka.html">Boka bord</a></li>
+                    </ul>
+                </nav>
+
+            </div>
+        </header>
+
+        <!-- HERO -->
+
+        <section class="hero">
+            <div class="hero-content">
+
+                <div class="eyebrow">
+                    Välkommen till Casa d’Oro
+                </div>
+
+                <h1>Hitta till oss</h1>
+
+                <div class="hero-rule"></div>
+
+                <p class="hero-description">
+                    En plats där god mat, gemenskap och en vacker utsikt
+                    över Göta älv möts.
+                </p>
+
+            </div>
+        </section>
+
+        <!-- INTRO -->
+
+        <section class="intro">
+            <p class="small-title">Vårt läge</p>
+
+            <h2>En restaurang vid vattnet</h2>
+
+            <p>
+                Casa d’Oro ligger vackert beläget vid Göta älv på Strandgatan
+                i Trollhättan. Med vattnet som närmaste granne och en
+                stämningsfull miljö erbjuder vi en matupplevelse utöver
+                det vanliga. Här kan du njuta av italienska och albanska
+                smaker medan du blickar ut över vattnet.
+                När kvällen faller skapas en varm atmosfär med levande ljus,
+                musik och en fantastisk utsikt över älven.
+            </p>
+        </section>
+
+        <!-- LOCATION AND MAP -->
+
+        <section class="location-section">
+
+            <div class="location-info">
+                <p class="small-title">Besök oss</p>
+
+                <h2>Du hittar oss här</h2>
+
+                <p>
+                    Vi vill att Casa d’Oro ska vara en plats att längta
+                    tillbaka till. Oavsett om du kommer för en middag,
+                    en speciell kväll eller bara vill njuta av god mat
+                    vid vattnet är du varmt välkommen.
+                </p>
+
+                <div class="address">
+                    <h3>Casa d’Oro</h3>
+                    <p>
+                        Strandgatan<br>
+                        Trollhättan<br>
+                        Sverige
+                    </p>
+                </div>
+            </div>
+
+            <div>
+                <iframe
+                    class="map"
+                    src="https://www.google.com/maps?q=Strandgatan%2C%20Trollh%C3%A4ttan&output=embed"
+                    title="Karta över Strandgatan i Trollhättan"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </section>
+
+        <!-- DIRECTIONS -->
+
+        <section class="directions">
+
+            <p class="small-title">Vägen hit</p>
+
+            <h2>Så tar du dig till oss</h2>
+
+            <div class="directions-grid">
+
+                <div class="direction-card">
+                    <div class="symbol">⌖</div>
+                    <h3>Till fots</h3>
+                    <p>
+                        Ta en promenad genom Trollhättan och följ
+                        vägen mot Göta älv och Strandgatan.
+                    </p>
+                </div>
+
+                <div class="direction-card">
+                    <div class="symbol">◇</div>
+                    <h3>Med bil</h3>
+                    <p>
+                        Du kan enkelt ta dig till Strandgatan med bil.
+                        Kontrollera närliggande parkeringsmöjligheter
+                        innan ditt besök.
+                    </p>
+                </div>
+
+                <div class="direction-card">
+                    <div class="symbol">✧</div>
+                    <h3>Kollektivtrafik</h3>
+                    <p>
+                        Det går att resa till centrala Trollhättan
+                        med kollektivtrafik och sedan promenera
+                        vidare till restaurangen.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CLOSING -->
+
+        <section class="closing">
+            <h2>Vi ser fram emot ditt besök</h2>
+
+            <p>
+                Låt oss bjuda dig på en kväll fylld av smaker,
+                värme och gemenskap.
+            </p>
+
+            <a href="boka.html" class="gold-button">Boka ditt bord</a>
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+            <h2>Casa d’Oro</h2>
+            <p>
+                ITALIAN · ALBANIAN · TRADITIONAL · MELODIES
+            </p>
+            <p>
+                &copy; <span id="year"></span> Casa d’Oro · Alla rättigheter förbehållna.
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+        document.getElementById('year').textContent =
+            new Date().getFullYear();
+
+        const toggleBtn = document.querySelector('.menu-toggle');
+        const menu = document.getElementById('main-menu');
+
+        toggleBtn.addEventListener('click', function () {
+            const isOpen = menu.classList.toggle('show');
+
+            toggleBtn.setAttribute('aria-expanded', isOpen);
+            toggleBtn.setAttribute(
+                'aria-label',
+                isOpen ? 'Stäng meny' : 'Öppna meny'
+            );
+
+            toggleBtn.textContent = isOpen ? '×' : '☰';
+        });
+    </script>
+
+</body>
+</html>

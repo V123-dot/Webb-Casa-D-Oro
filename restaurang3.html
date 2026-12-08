@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Casa d’Oro | Cucina Italiana & Albanese</title>
+  <meta name="description" content="Välkommen till Casa d'Oro – italiensk och albansk mat i en elegant restaurangmiljö.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@400;500;600&family=Italianno&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --burgundy: #26050d;
+      --burgundy-light: #390914;
+      --black: #080707;
+      --gold: #ad8743;
+      --gold-light: #c5a665;
+      --cream: #e9ddc5;
+      --muted: #b7a99a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--cream);
+      background: var(--burgundy);
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+
+    /* MENYRAD */
+
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(8, 7, 7, 0.98);
+      border-bottom: 1px solid rgba(173, 135, 67, 0.55);
+    }
+
+    .nav-inner {
+      max-width: 1450px;
+      margin: auto;
+      padding: 15px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+
+    /* TEXTLOGGA – INGEN BILD */
+
+    .brand {
+      text-decoration: none;
+      color: var(--gold-light);
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 32px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      line-height: 1;
+    }
+
+    .brand-subtitle {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8px;
+      letter-spacing: 2.5px;
+      margin-top: 8px;
+      color: var(--gold);
+    }
+
+    /* NAVIGATIONSLÄNKAR */
+
+    nav ul {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover,
+    nav a:focus-visible {
+      color: var(--gold-light);
+      outline: none;
+    }
+
+    nav a.booking {
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      margin-left: 8px;
+      padding: 12px 17px;
+    }
+
+    nav a.booking:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 5px 12px;
+      border-radius: 2px;
+      font-size: 25px;
+      cursor: pointer;
+    }
+
+    /* FÖRSTASIDANS HERO */
+
+    .hero {
+      min-height: 510px;
+      padding: 90px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+
+      background:
+        radial-gradient(
+          ellipse at center,
+          #3a0a15 0%,
+          #26050d 48%,
+          #080707 100%
+        );
+
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 20px;
+      border-top: 1px solid rgba(173, 135, 67, 0.35);
+      border-bottom: 1px solid rgba(173, 135, 67, 0.35);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 850px;
+    }
+
+    .eyebrow {
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-light);
+      font-size: clamp(58px, 9vw, 105px);
+      font-weight: 500;
+      letter-spacing: 4px;
+      line-height: 1;
+      margin: 0;
+    }
+
+    .hero-rule {
+      width: 120px;
+      height: 1px;
+      background: var(--gold);
+      margin: 25px auto;
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(18px, 3vw, 27px);
+      letter-spacing: 4px;
+      color: var(--cream);
+      margin: 0;
+    }
+
+    .hero-caption {
+      margin-top: 50px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-light);
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+    }
+
+    /* VÄLKOMSTKORT */
+
+    main {
+      max-width: 1100px;
+      margin: auto;
+      padding: 65px 25px 80px;
+    }
+
+    .welcome-card {
+      position: relative;
+      text-align: center;
+      padding: clamp(30px, 7vw, 75px);
+      background: linear-gradient(
+        145deg,
+        #2d080f,
+        #180308 75%
+      );
+      border: 1px solid rgba(173, 135, 67, 0.7);
+      box-shadow: 0 25px 65px rgba(0, 0, 0, 0.35);
+    }
+
+    .welcome-card::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px solid rgba(173, 135, 67, 0.18);
+      pointer-events: none;
+    }
+
+    .section-label {
+      position: relative;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      margin: 0 0 20px;
+    }
+
+    .welcome-card h2 {
+      position: relative;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-light);
+      font-weight: 500;
+      font-size: clamp(35px, 5vw, 54px);
+      margin: 0 0 28px;
+    }
+
+    .description {
+      position: relative;
+      max-width: 740px;
+      margin: 0 auto 22px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 2.1;
+    }
+
+    .divider {
+      width: 100px;
+      height: 1px;
+      background: var(--gold);
+      margin: 38px auto;
+    }
+
+    .motto {
+      position: relative;
+      color: var(--gold-light);
+      font-size: 10px;
+      letter-spacing: 3px;
+      line-height: 2;
+    }
+
+    .welcome-text {
+      position: relative;
+      font-family: 'Italianno', cursive;
+      font-size: clamp(35px, 5vw, 49px);
+      color: var(--gold-light);
+      margin: 25px 0 30px;
+    }
+
+    /* BOKNINGSKNAPP */
+
+    .book-button {
+      position: relative;
+      display: inline-block;
+      padding: 16px 32px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      text-decoration: none;
+      text-transform: uppercase;
+      font-size: 10px;
+      letter-spacing: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .book-button:hover {
+      background: var(--gold);
+      color: var(--black);
+    }
+
+    /* SIDFOT */
+
+    footer {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 90px;
+      padding: 25px 15px;
+      background: var(--black);
+      border-top: 1px solid rgba(173, 135, 67, 0.65);
+      color: var(--muted);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 15px;
+      letter-spacing: 1px;
+    }
+
+    footer span {
+      color: var(--gold-light);
+    }
+
+    /* MOBILANPASSNING */
+
+    @media (max-width: 1100px) {
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .menu-toggle {
+        display: block;
+        margin-left: auto;
+      }
+
+      nav {
+        width: 100%;
+      }
+
+      nav ul {
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        padding: 10px 0;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav a {
+        padding: 15px 10px;
+        border-top: 1px solid rgba(173, 135, 67, 0.15);
+      }
+
+      nav a.booking {
+        margin: 10px 0 0;
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .nav-inner {
+        padding: 12px 4%;
+      }
+
+      .brand-name {
+        font-size: 25px;
+        letter-spacing: 2px;
+      }
+
+      .brand-subtitle {
+        font-size: 7px;
+        letter-spacing: 1.5px;
+      }
+
+      .hero {
+        min-height: 400px;
+        padding: 65px 18px;
+      }
+
+      .hero::before {
+        inset: 12px;
+      }
+
+      .eyebrow {
+        letter-spacing: 3px;
+      }
+
+      .hero h1 {
+        letter-spacing: 2px;
+      }
+
+      .hero-subtitle {
+        letter-spacing: 2px;
+      }
+
+      .hero-caption {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      main {
+        padding: 35px 15px 45px;
+      }
+
+      .description {
+        font-size: 12px;
+      }
+
+      .motto {
+        letter-spacing: 1.5px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="site">
+
+    <!-- MENYRAD MED TEXTLOGGA -->
+
+    <header class="site-nav">
+      <div class="nav-inner">
+
+        <a class="brand" href="restaurang3.html">
+          <span class="brand-name">CASA D’ORO</span>
+          <span class="brand-subtitle">
+            CUCINA ITALIANA &amp; ALBANESE
+          </span>
+        </a>
+
+        <button
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="main-menu"
+          aria-label="Öppna meny">
+          ☰
+        </button>
+
+        <nav aria-label="Huvudmeny">
+          <ul id="main-menu">
+            <li><a href="restaurang3.html">Hem</a></li>
+            <li><a href="meny.html">Meny</a></li>
+            <li><a href="omoss.html">Om oss</a></li>
+            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="hitta.html">Hitta oss</a></li>
+            <li><a class="booking" href="boka.html">Boka bord</a></li>
+          </ul>
+        </nav>
+
+      </div>
+    </header>
+
+    <!-- FÖRSTASIDANS RUBRIK -->
+
+    <section class="hero">
+      <div class="hero-content">
+
+        <div class="eyebrow">
+          Una tradizione · Una passione
+        </div>
+
+        <h1>Casa d’Oro</h1>
+
+        <div class="hero-rule"></div>
+
+        <p class="hero-subtitle">
+          Cucina Italiana &amp; Albanese
+        </p>
+
+        <div class="hero-caption">
+          Tradition · Smak · Musik · Passion
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VÄLKOMSTTEXT -->
+
+    <main>
+      <article class="welcome-card">
+
+        <p class="section-label">
+          Benvenuti · Mirë se vini
+        </p>
+
+        <h2>En smak av Casa d’Oro</h2>
+
+        <p class="description">
+          Välkommen till Casa d'Oro – en restaurang där italienska
+          och albanska traditioner möts i en varm, elegant och
+          historisk miljö. Här får du uppleva smaker inspirerade
+          av två rika matkulturer, omgiven av mörkt trä, djupa
+          röda toner, gyllene detaljer och klassiska tavlor som
+          berättar sin egen historia.
+        </p>
+
+        <p class="description">
+          När kvällen faller fylls vår middagssal av levande musik.
+          Italienska och albanska melodier blandas med den varma
+          atmosfären, medan du njuter av maten, sällskapet och kvällen.
+          På Casa d'Oro handlar en middag om mer än maten.
+          Det handlar om känslan, musiken, traditionerna och
+          människorna runt bordet.
+        </p>
+
+        <div class="divider"></div>
+
+        <p class="motto">
+          ITALIAN · ALBANIAN · TRADITIONAL · MELODIES
+        </p>
+
+        <p class="welcome-text">
+          Benvenuti · Mirë se vini
+        </p>
+
+        <a class="book-button" href="boka.html">
+          Boka ditt bord
+        </a>
+
+      </article>
+    </main>
+
+    <!-- SIDFOT -->
+
+    <footer>
+      <small>
+        &copy; <span id="year"></span>
+        <span>Casa d’Oro</span>
+        · Alla rättigheter förbehållna.
+      </small>
+    </footer>
+
+  </div>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    const toggleBtn = document.querySelector('.menu-toggle');
+    const menu = document.getElementById('main-menu');
+
+    toggleBtn.addEventListener('click', function () {
+      const isOpen = menu.classList.toggle('show');
+
+      toggleBtn.setAttribute('aria-expanded', isOpen);
+      toggleBtn.setAttribute(
+        'aria-label',
+        isOpen ? 'Stäng meny' : 'Öppna meny'
+      );
+
+      toggleBtn.textContent = isOpen ? '×' : '☰';
+    });
+  </script>
+
+</body>
+</html>
